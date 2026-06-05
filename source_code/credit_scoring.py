@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.preprocessing import LabelEncoder
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, roc_auc_score
 import seaborn as sns
 
 # Load dataset
@@ -32,8 +32,13 @@ model.fit(X_train, y_train)
 # Predictions
 y_pred = model.predict(X_test)
 
+# ROC-AUC
+y_prob = model.predict_proba(X_test)[:, 1]
+roc_auc = roc_auc_score(y_test, y_prob)
+
 # Accuracy
 print("Accuracy:", accuracy_score(y_test, y_pred))
+print("ROC-AUC Score:", roc_auc)
 
 # Report
 print(classification_report(y_test, y_pred))
